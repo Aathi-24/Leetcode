@@ -9,11 +9,15 @@ class Solution {
         for(String s : w2){
             map.put(s, map.getOrDefault(s, 0) + 1);
         }
-        String res = "";
+        int count = 0;
         for(String s : map.keySet()){
-            if(map.get(s) == 1) res += s;
-            res += " ";
+            if(map.get(s) == 1) count++;
         }
-        return (res.trim().length() == 0) ? new String[]{} : res.trim().split("\\s+");
+        String[] res = new String[count];
+        int i = 0;
+        for(String s : map.keySet()){
+            if(map.get(s) == 1) res[i++] = s;
+        }
+        return res;
     }
 }
