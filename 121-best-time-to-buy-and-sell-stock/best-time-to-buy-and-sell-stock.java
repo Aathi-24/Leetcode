@@ -1,0 +1,17 @@
+class Solution {
+    public int maxProfit(int[] prices) {
+        int buy = prices[0];
+        int cur = 0;
+        int max = 0;
+        for(int i = 1; i < prices.length; i++){
+            if(prices[i] < buy){
+                buy = prices[i];
+            }
+            else if(prices[i] > buy){
+                cur = prices[i] - buy;
+            }
+            if(cur > max) max = cur;
+        }
+        return max;
+    }
+}
