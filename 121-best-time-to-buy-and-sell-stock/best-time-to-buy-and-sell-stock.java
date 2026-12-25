@@ -7,10 +7,10 @@ class Solution {
             if(prices[i] < buy){
                 buy = prices[i];
             }
-            else if(prices[i] > buy){
+            else{
                 cur = prices[i] - buy;
+                if(cur > max) max = cur;
             }
-            if(cur > max) max = cur;
         }
         return max;
     }
